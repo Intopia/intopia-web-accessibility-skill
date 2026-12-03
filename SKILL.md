@@ -4,7 +4,7 @@ description: Build accessible web user interfaces that meet WCAG 2.2 Level AA. U
 user-invocable: true
 metadata:
   author: Intopia
-  version: "2.4"
+  version: "2.4.1"
 ---
 
 Apply these rules whenever you generate or change UI code, so people of all abilities can use it without workarounds.
@@ -86,7 +86,7 @@ Tooltip content must not contain links, buttons or fields; if it does, use Toggl
 ### Colour contrast
 - Thresholds: normal text 4.5:1; large text (24px, or 18.5px bold) 3:1; UI components and graphics (borders, focus rings, icons, states) 3:1. Never convey meaning by colour alone.
 - Test the colour the browser renders. Composite any `rgba`, `hsla`, `opacity` or alpha colour first (box-shadow rings, overlays, hover opacity, rgba borders): `node scripts/composite-colour.js "rgba(29,78,216,0.3)" "#FFFFFF"`. Testing the base colour instead is a critical error.
-- Check every pair: text on each background (including placeholder, helper and secondary or disabled-looking text), borders, focus indicators, icons, and each state (default, hover, focus, error). Write them to a palette file in a scratch folder (not the output folder), then run `node scripts/check-colour-contrast.js <palette.json>` (exit code 0 means all pass). Fix and re-run until all pass. Run the scripts; don't open or read their source.
+- Check every pair: text on each background (including placeholder, helper and secondary or disabled-looking text), borders, focus indicators, icons, and each state (default, hover, focus, error). Write them to a palette file in a scratch folder (not the output folder), then run `node scripts/check-colour-contrast.js <palette.json>` (exit code 0 means all pass). Fix and re-run until all pass.
 
   ```json
   {"checks": [
